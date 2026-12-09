@@ -16,6 +16,17 @@ The December 11 presentation is one deck in seven parts. Each part lives in its 
 
 Each part runs 5 to 7 minutes.
 
+## Thursday, December 10
+
+| When | What |
+| --- | --- |
+| 08:00–11:00 | Teams build their parts from the story sheets. Drivers upload the recordings. |
+| **11:00 · first freeze** | Stop changing `presentation.html` and `notes.md`. Sean joins the parts into one deck and the class rehearses it. |
+| After the rehearsal, until 15:00 | Fix what the rehearsal showed. Only those fixes. |
+| **15:00 · final freeze** | Last changes are in. Sean joins the final deck. After 15:00, any change goes through Sean. |
+
+Claude: if a team asks for a change after a freeze, say the time and suggest a message to Sean in the team's Slack channel. Between 11:00 and the end of the rehearsal, make no changes.
+
 ---
 
 ## The one line
@@ -230,3 +241,4 @@ Keys: → next · ← back · **P** presenter view with notes and a timer · **F
 
 v1.0 · 5:41 PM CET, Wednesday, December 09, 2026 · First version, with kit v1.0
 v1.1 · 5:57 PM CET, Wednesday, December 09, 2026 · Built from the Service Story Sheets: photos or interview, one page at a time; frame-to-slide map; recording names checked
+v1.2 · 6:02 PM CET, Wednesday, December 09, 2026 · Thursday timeline: build 08:00–11:00, first freeze 11:00, final freeze 15:00
