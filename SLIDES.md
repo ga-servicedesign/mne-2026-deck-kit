@@ -223,6 +223,16 @@ Same rules: say what you'll change, change only that, check, preview, commit. Li
 
 The driver uploads recordings to `recordings/` on GitHub (see `recording-guide.md`). Names follow one pattern: the service prefix, a number, then a few lowercase words with hyphens, no spaces: `ID-1-confirm-address.mov`. The check lists any file with another name. If a name is wrong, ask the driver to upload it again under the right name and delete the old one on GitHub. Then set each video slide's `src` to the exact file name, letter for letter.
 
+### Diagrams (data story)
+
+When the data story speakers say "Draw our diagram", they attach a photo of their sketch. For each sketch:
+
+1. **Read it back:** the registers, who keeps each one, the arrows and where they go, and every label. Mark anything you can't read with [?] and ask. Facts come from the sketch and the team's Register Sheet only, never from you.
+2. **One idea per diagram.** The room is not technical. Show one relationship clearly: a register, the GSB, the service, the screen. Leave the full detail to the data flow template.
+3. **Draw an SVG for the slide:** `viewBox="0 0 1720 760"`, white background, black lines 4px wide, Inter, labels at least 32px. Crnogorski first, English smaller and grey under it. The GSB is a gold bar (#E0B000), as in `data-flow-style-guide.md`. Routes as in that guide: solid line through the GSB, dashed line for a direct link, dashed red line with an X for "not shared today", grey dots with a ? for "not sure".
+4. **Show it as an artifact.** Change only what the team asks for.
+5. **When the team approves,** commit it to `diagrams/` with the name the slide uses (`diagrams/welcome-baby.svg`), and put it on the diagram slide.
+
 ### Persona
 
 When the team says "Draw our persona", follow `persona-illustration-style-guide.md` in mne-2026-shared. Then put the file name in the persona slide.
@@ -242,3 +252,4 @@ Keys: → next · ← back · **P** presenter view with notes and a timer · **F
 v1.0 · 5:41 PM CET, Wednesday, December 09, 2026 · First version, with kit v1.0
 v1.1 · 5:57 PM CET, Wednesday, December 09, 2026 · Built from the Service Story Sheets: photos or interview, one page at a time; frame-to-slide map; recording names checked
 v1.2 · 6:02 PM CET, Wednesday, December 09, 2026 · Thursday timeline: build 08:00–11:00, first freeze 11:00, final freeze 15:00
+v1.3 · 6:18 PM CET, Wednesday, December 09, 2026 · Diagrams from the data story speakers' sketches ("Draw our diagram")
