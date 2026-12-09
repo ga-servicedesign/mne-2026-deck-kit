@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 
-const KIT_VERSION = '1.0';
+const KIT_VERSION = '1.0.1';
 
 /* Lou Downe's 15 principles: Downe's wording and the class's Crnogorski. */
 const P = {
@@ -202,7 +202,8 @@ function init(opts){
   };
   slides.forEach((s, k) => build(s, k, slides.length));
   if (md != null) apply(md);
-  slides.forEach((s, k) => { if (s.dataset.notesEmpty) warn(k, 'notes are still the placeholder. Write what the speaker says.'); });
+  const empty = slides.map((s, k) => s.dataset.notesEmpty ? k + 1 : 0).filter(Boolean);
+  if (empty.length) warn(null, 'notes still the placeholder on slide' + (empty.length > 1 ? 's ' : ' ') + empty.join(', ') + '. Write what the speaker says.');
 
   // UI
   document.body.insertAdjacentHTML('beforeend',
@@ -301,7 +302,7 @@ function init(opts){
   // problems panel: shown while building, hidden in the final assembled deck (press C)
   if (problems.length) {
     console.warn('[deck kit] ' + problems.length + ' problem(s):\n' + problems.join('\n'));
-    const pb = el('div', 'k-problems', '<b>Kit check: ' + problems.length + ' to fix</b><br>' + problems.map(esc).join('<br>') + '<br><button type="button">Hide (C)</button>');
+    const pb = el('div', 'k-problems', '<b>Kit check: ' + problems.length + ' to fix</b> <span>(C hides this)</span><br>' + problems.map(esc).join('<br>') + '<br><button type="button">Hide (C)</button>');
     pb.querySelector('button').addEventListener('click', e => { e.stopPropagation(); pb.hidden = true; });
     if (document.body.dataset.final === '1') pb.hidden = true;
     document.body.append(pb);
