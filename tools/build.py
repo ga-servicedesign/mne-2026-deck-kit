@@ -13,7 +13,7 @@ Pictures live in persona/ and diagrams/, videos in recordings/.
 import base64, html, mimetypes, os, re, shutil, sys
 
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TYPES = ['title', 'walk-in', 'divider', 'question', 'own-question', 'persona', 'video', 'statement',
+TYPES = ['title', 'walk-in', 'timeline', 'divider', 'question', 'own-question', 'persona', 'video', 'statement',
          'then-now', 'points', 'diagram', 'all15', 'end']
 ALLOWED_CLASSES = {'cg', 'en', 'accent', 'kicker', 'then', 'now'}
 VIDEO_LIMIT = 25 * 1024 * 1024
@@ -110,6 +110,9 @@ def check(part):
                 p.append('Slide %d: %s is over 25 MB. Record a shorter one.' % (i, src))
     rec_dir = os.path.join(repo, 'recordings')
     used = set(m.group(2) for _, b in part['sections'] for m in SRC_RE.finditer(b))
+    for other in os.listdir(repo):
+        if other.endswith('.html') and other != part['file'] and other != 'preview.html':
+            used |= set(m.group(2) for m in SRC_RE.finditer(read(os.path.join(repo, other))))
     if os.path.isdir(rec_dir):
         for f in sorted(os.listdir(rec_dir)):
             if f.startswith('.') or f.lower().endswith('.md'):

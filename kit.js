@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 
-const KIT_VERSION = '1.0.2';
+const KIT_VERSION = '1.1';
 
 /* Lou Downe's 15 principles: Downe's wording and the class's Crnogorski. */
 const P = {
@@ -28,7 +28,7 @@ const P = {
   14:['A good service clearly explains why a decision has been made','Dobra usluga jasno objašnjava zašto je odluka donesena.'],
   15:['A good service makes it easy to get human assistance','Dobra usluga omogućava da lako dobijete pomoć od stvarne osobe.']
 };
-const TYPES = ['title','walk-in','divider','question','own-question','persona','video','statement','then-now','points','diagram','all15','end'];
+const TYPES = ['title','walk-in','timeline','divider','question','own-question','persona','video','statement','then-now','points','diagram','all15','end'];
 const LABEL = {question:'', 'own-question':'naše pitanje · our own question', persona:'Persona', video:'', statement:'', 'then-now':'', points:'', diagram:'', all15:'Svih 15 · All 15'};
 
 const problems = [];
@@ -103,6 +103,29 @@ function build(s, i, n){
       const mins = parseFloat(s.dataset.minutes || '0');
       if (mins) { const t = el('div', 'k-timer', fmt(mins * 60)); t.dataset.seconds = String(Math.round(mins * 60)); s.append(t); }
       break; }
+    case 'timeline': {
+      const items = [...s.querySelectorAll('li')];
+      const head = take(s, 'h2');
+      if (items.length < 2) warn(i, 'timeline slide needs at least two <li> milestones.');
+      const track = el('div', 'k-track');
+      track.append(el('div', 'k-line'));
+      items.forEach((li, k) => {
+        const pos = items.length > 1 ? k / (items.length - 1) : 0;
+        const m = el('div', 'k-ms ' + (k % 2 ? 'below' : 'above') + (k === 0 ? ' first' : '') + (k === items.length - 1 ? ' last' : ''));
+        m.style.left = (pos * 100) + '%';
+        m.style.animationDelay = (0.25 + k * 0.18) + 's';
+        const d = li.dataset.date || '';
+        m.innerHTML = '<span class="k-dot"></span><div class="k-mlabel"><b>' + esc(d) + '</b></div>';
+        const lab = m.querySelector('.k-mlabel');
+        [...li.childNodes].forEach(n => lab.append(n));
+        track.append(m);
+      });
+      const mins = parseFloat(s.dataset.minutes || '0');
+      s.innerHTML = '';
+      if (head) s.append(head);
+      s.append(track);
+      if (mins) { const t = el('div', 'k-timer', fmt(mins * 60)); t.dataset.seconds = String(Math.round(mins * 60)); s.append(t); }
+      break; }
     case 'divider':
       break;
     case 'question': {
@@ -167,7 +190,7 @@ function build(s, i, n){
   }
   if (s.dataset.hadClass) warn(i, 'removed classes the kit doesn’t know: ' + s.dataset.hadClass);
   s.querySelectorAll('[data-had-class]').forEach(x => warn(i, 'removed classes the kit doesn’t know: ' + x.dataset.hadClass));
-  if (who && !['title', 'walk-in', 'end'].includes(type)) s.append(el('div', 'k-who', esc(who)));
+  if (who && !['title', 'walk-in', 'timeline', 'end'].includes(type)) s.append(el('div', 'k-who', esc(who)));
   s.append(el('div', 'k-sn', (i + 1) + ' / ' + n));
 }
 

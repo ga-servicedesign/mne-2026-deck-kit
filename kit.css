@@ -54,6 +54,25 @@ body.names .k-who{display:block}
 @keyframes k-tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
 @media (prefers-reduced-motion:reduce){.t-walk-in h1,.t-walk-in h1 .accent{animation:none}}
 
+/* ---------- timeline (walk-in: the course so far) ---------- */
+.t-timeline{padding:60px 120px 60px}
+.t-timeline h2{font-size:96px;line-height:1.05;letter-spacing:-.02em}
+.t-timeline h2 + *{margin-top:0}
+.k-track{position:relative;flex:1;margin:0 40px}
+.k-line{position:absolute;left:0;right:0;top:50%;height:4px;background:#000;transform:translateY(-2px)}
+.k-ms{position:absolute;top:50%;width:0;opacity:0;animation:k-in .6s ease forwards}
+.k-dot{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--accent)}
+.k-mlabel{position:absolute;left:-150px;width:300px;text-align:center;font-size:30px;line-height:1.2}
+.k-ms.above .k-mlabel{bottom:36px}
+.k-ms.below .k-mlabel{top:36px}
+.k-ms.first .k-mlabel{left:-20px;text-align:left}
+.k-ms.last .k-mlabel{left:auto;right:-20px;text-align:right}
+.k-mlabel b{display:block;font-weight:400;color:var(--accent);margin-bottom:6px}
+.k-mlabel .en{font-size:24px!important;margin-top:4px!important;display:block}
+.t-timeline .k-timer{position:absolute;top:60px;right:120px;font-size:96px;font-variant-numeric:tabular-nums}
+@keyframes k-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.k-ms{animation:none;opacity:1}}
+
 /* ---------- divider ---------- */
 .t-divider{padding:60px;justify-content:center;align-items:center;text-align:center}
 .t-divider h2{font-size:192px;line-height:.95;letter-spacing:-.03em}
