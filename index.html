@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December 11 deck kit · viewer</title>
+<link rel="stylesheet" href="kit.css" data-kit>
+<style data-kit>
+html,body{overflow:auto;height:auto}
+.v{max-width:880px;margin:0 auto;padding:64px 32px 96px;font:20px/1.5 var(--font)}
+.v h1{font-size:56px;line-height:1.05;letter-spacing:-.02em;font-weight:400;margin-bottom:8px}
+.v h1 span{color:var(--accent)}
+.v h2{font-size:28px;font-weight:400;margin:48px 0 12px}
+.v p,.v li{margin-bottom:10px}
+.v ol{padding-left:28px}
+.v code{background:#f2f2f2;padding:1px 6px;font-size:.9em}
+.v .muted{color:rgba(0,0,0,.5)}
+.v button,.v label.btn{display:inline-block;font:inherit;font-size:22px;background:#000;color:#fff;border:0;padding:14px 26px;cursor:pointer;margin:8px 12px 8px 0}
+.v label.btn input{display:none}
+#out{margin-top:24px;white-space:pre-wrap;font-size:17px}
+#out .bad{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="v">
+  <h1>December 11 <span>deck kit</span></h1>
+  <p class="muted">GA Montenegro · Service Design · kit v<span id="ver"></span></p>
+
+  <h2>See your part with your videos</h2>
+  <ol>
+    <li>On GitHub, open your repo. Choose <b>Code → Download ZIP</b>, then open the ZIP.</li>
+    <li>Click <b>Choose repo folder</b> and pick that folder.</li>
+    <li>Your part opens in a new tab. Press <b>P</b> for presenter view with your notes, <b>F</b> for full screen.</li>
+  </ol>
+  <p class="muted">Nothing leaves your laptop. The viewer reads the folder in your browser only.</p>
+  <label class="btn">Choose repo folder<input id="pick" type="file" webkitdirectory multiple></label>
+  <div id="out"></div>
+
+  <h2>For Claude</h2>
+  <p>Rules: <a href="https://github.com/ga-servicedesign/mne-2026-deck-kit/blob/main/SLIDES.md">SLIDES.md</a>. Check, preview and assemble: <code>tools/build.py</code>.</p>
+</div>
+<script>
+window.DECK_MANUAL = true;
+const out = document.getElementById('out');
+const say = (t, bad) => { const d = document.createElement('div'); if (bad) d.className = 'bad'; d.textContent = t; out.append(d); };
+fetch('kit.js').then(r => r.text()).then(t => { const m = t.match(/KIT_VERSION = '([^']+)'/); document.getElementById('ver').textContent = m ? m[1] : '?'; });
+
+document.getElementById('pick').addEventListener('change', async e => {
+  out.innerHTML = '';
+  const files = [...e.target.files];
+  if (!files.length) return;
+  const root = files[0].webkitRelativePath.split('/')[0];
+  const map = {};
+  files.forEach(f => { map[f.webkitRelativePath.slice(root.length + 1)] = f; });
+  const pick = ['presentation.html', 'finale.html'].filter(n => map[n]);
+  if (!pick.length) { say('No presentation.html in the top of ' + root + '. Pick the repo folder itself.', true); return; }
+  for (const name of pick) await openPart(name, map, root);
+});
+
+async function openPart(name, map, root){
+  const notesName = name === 'presentation.html' ? 'notes.md' : name.replace('.html', '-notes.md');
+  let doc = await map[name].text();
+  const notes = map[notesName] ? await map[notesName].text() : '';
+  if (!notes) say(name + ': no ' + notesName + ' found. Presenter view will have no notes.', true);
+  const urls = {}; let missing = [];
+  doc = doc.replace(/(<(?:img|video|source)\b[^>]*?\bsrc\s*=\s*")([^"]+)(")/gi, (m, a, src, b) => {
+    if (/^(https?:|data:|blob:)/.test(src)) return m;
+    const f = map[src.replace(/^\.\//, '')];
+    if (!f) { missing.push(src); return m; }
+    urls[src] = urls[src] || URL.createObjectURL(f);
+    return a + urls[src] + b;
+  });
+  const base = location.href.replace(/[^/]*$/, '');
+  let css = await (await fetch('kit.css')).text();
+  css = css.replace(/url\((fonts\/[^)]+)\)/g, (m, p) => 'url(' + base + p + ')');
+  const js = await (await fetch('kit.js')).text();
+  doc = doc.replace(/<link[^>]+mne-2026-deck-kit[^>]+>/gi, '').replace(/<script[^>]+mne-2026-deck-kit[^>]*><\/script>/gi, '');
+  const inject = '<style data-kit>' + css + '</style>';
+  doc = doc.replace(/<\/head>/i, inject + '</head>');
+  const notesTag = '<script>window.DECK_MANUAL=true;window.DECK_NOTES=' + JSON.stringify(notes).replace(/</g, '\\u003c') + ';<\/script>';
+  const run = '<script>' + js.replace(/<\/script/g, '<\\/script') + '\nDeckKit.init({notes: window.DECK_NOTES});<\/script>';
+  doc = doc.replace(/<\/body>/i, notesTag + run + '</body>');
+  const url = URL.createObjectURL(new Blob([doc], {type: 'text/html'}));
+  const w = window.open(url, '_blank');
+  say(root + '/' + name + ': opened' + (w ? '' : ' (allow pop-ups for this page, then choose the folder again)') + '.');
+  if (missing.length) say('Not found in the folder: ' + missing.join(', '), true);
+}
+</script>
+</body>
+</html>
