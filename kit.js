@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 
-const KIT_VERSION = '1.0.1';
+const KIT_VERSION = '1.0.2';
 
 /* Lou Downe's 15 principles: Downe's wording and the class's Crnogorski. */
 const P = {
@@ -48,7 +48,7 @@ function guardVideo(v, box, label){
   const src = v.getAttribute('src');
   const fail = () => { if (!box.contains(v)) return; box.innerHTML = ''; box.append(ph(label, 'not found: ' + src)); };
   v.addEventListener('error', fail);
-  if (v.error || v.networkState === 3) fail();
+  if (v.error) fail();
 }
 
 /* ---------- 1. Keep the style locked ---------- */

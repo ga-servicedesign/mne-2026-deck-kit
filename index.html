@@ -67,7 +67,7 @@ async function openPart(name, map, root){
     if (/^(https?:|data:|blob:)/.test(src)) return m;
     const f = map[src.replace(/^\.\//, '')];
     if (!f) { missing.push(src); return m; }
-    urls[src] = urls[src] || URL.createObjectURL(f);
+    urls[src] = urls[src] || URL.createObjectURL(/\.(mov|m4v)$/i.test(src) ? new Blob([f], {type: 'video/mp4'}) : f);
     return a + urls[src] + b;
   });
   const base = location.href.replace(/[^/]*$/, '');
