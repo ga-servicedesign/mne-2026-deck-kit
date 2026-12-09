@@ -112,7 +112,7 @@ def check(part):
     used = set(m.group(2) for _, b in part['sections'] for m in SRC_RE.finditer(b))
     if os.path.isdir(rec_dir):
         for f in sorted(os.listdir(rec_dir)):
-            if f.startswith('.'):
+            if f.startswith('.') or f.lower().endswith('.md'):
                 continue
             m = REC_NAME.match(f)
             if f == 'outro.mp4' or f == 'outro.mov':
