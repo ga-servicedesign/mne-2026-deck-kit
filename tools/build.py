@@ -17,6 +17,8 @@ TYPES = ['title', 'walk-in', 'divider', 'question', 'own-question', 'persona', '
          'then-now', 'points', 'diagram', 'all15', 'end']
 ALLOWED_CLASSES = {'cg', 'en', 'accent', 'kicker', 'then', 'now'}
 VIDEO_LIMIT = 25 * 1024 * 1024
+PREFIXES = {'ID', 'CD', 'RP', 'RG', 'FS', 'NV', 'DR'}
+REC_NAME = re.compile(r'^([A-Z]{2})-(\d+)-[a-z0-9]+(?:-[a-z0-9]+)*\.(mov|mp4|m4v)$')
 
 SECTION_RE = re.compile(r'<section\b([^>]*)>(.*?)</section>', re.S | re.I)
 ATTR_RE = lambda name: re.compile(r'\b' + re.escape(name) + r'\s*=\s*"([^"]*)"', re.I)
@@ -106,6 +108,20 @@ def check(part):
                 p.append('Slide %d: %s is not in the repo yet.' % (i, src))
             elif src.lower().endswith(('.mov', '.mp4', '.m4v', '.webm')) and os.path.getsize(f) > VIDEO_LIMIT:
                 p.append('Slide %d: %s is over 25 MB. Record a shorter one.' % (i, src))
+    rec_dir = os.path.join(repo, 'recordings')
+    used = set(m.group(2) for _, b in part['sections'] for m in SRC_RE.finditer(b))
+    if os.path.isdir(rec_dir):
+        for f in sorted(os.listdir(rec_dir)):
+            if f.startswith('.'):
+                continue
+            m = REC_NAME.match(f)
+            if f == 'outro.mp4' or f == 'outro.mov':
+                pass
+            elif not m or m.group(1) not in PREFIXES:
+                p.append('recordings/%s: rename it. Use PREFIX-number-words, like ID-1-confirm-address.mov: '
+                         'your service prefix (%s), a number, then a few lowercase words with hyphens, no spaces.' % (f, ', '.join(sorted(PREFIXES))))
+            if 'recordings/' + f not in used:
+                p.append('recordings/%s is in the repo but on no slide.' % f)
     notes = parse_notes(part['notes_md']) if part['notes_md'] is not None else None
     if notes is None:
         p.append('There is no %s. Every slide needs speaker notes.' % part['notes_file'])

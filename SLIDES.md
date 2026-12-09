@@ -26,7 +26,7 @@ The driver types:
 Build our slides.
 ```
 
-(or "Napravi naše slajdove."). Then you, Claude, follow the steps below.
+(or "Napravi naše slajdove."). Then you, Claude, follow "Building from your Service Story Sheets" below.
 
 ---
 
@@ -157,25 +157,60 @@ Also in the kit: `title`, `walk-in`, `all15` and `end`. They are for the opening
 
 ---
 
-## Steps for Claude
+## Building from your Service Story Sheets
+
+Every team wrote its part on the Service Story Sheets: one frame per slide, in run-of-show order. Claude builds the slides from those sheets, one page of the sheets at a time. Claude asks which way the team wants to start:
+
+- **Photos (fastest).** The driver photographs each page of the filled-in sheets, flat and in good light, and attaches them. Claude reads every frame.
+- **Interview.** Claude asks the questions on the sheet, frame by frame, and the team answers.
+
+### What Claude takes from each frame
+
+| On the sheet | Goes to |
+| --- | --- |
+| The underlined sentence | The slide, in Crnogorski (`class="cg"`). Claude writes the English line under it. |
+| Everything else the speaker wrote | `notes.md`, under that slide's heading, word for word |
+| Govori · Speaker | The start of the notes: `Nina: …` |
+| Na ekranu · On screen | Which recording plays on that video slide |
+| Dokaz · Evidence | The notes, on its own line: `Dokaz: …` |
+| Pitanje · Question (printed) | The question slide stays as printed. The speaker's "Danas…" goes to the notes. |
+| Persona: name and the underlined line | The persona slide: name in `<h2>`, the line in `cg` |
+| Prelaz · Handover | The notes of your last slide |
+
+The "Read it aloud" box is not a slide. Its timings tell Claude whether the notes are too long.
+
+### Frames and slides
+
+| Part | Slide 1 | Then |
+| --- | --- | --- |
+| Team Move Home, Team Register Rental, Team Welcome Baby | The divider (no frame) | Frame 01 is slide 2, frame 02 is slide 3, and so on, one frame per slide |
+| Data story | The divider (no frame) | Frame 01 is slide 2. Frames 02, 03 and 04 each make two slides: the "You just saw" line, then that team's diagram. Frames 05 to 09 are slides 9 to 13. |
+| Closing | The divider (no frame) | Frame 01 is slide 2, frame 02 slide 3, frame 03 slide 4 (each "We can now" is one point; each "You saw it when" goes to the notes). Frames 04 to 08 are the five recommendation slides. Frame 09 is the last three slides: all 15, the question, "Let's start with one". |
+
+A frame marked "only if you can show it" with nothing written: delete that slide and its notes heading, and say so.
+
+### Steps for Claude
 
 1. **Read** this file, `CLAUDE.md` in mne-2026-shared, the team's `presentation.html` and `notes.md`, and the newest handoff.
-2. **Get the script.** Ask the team for their current script or story sheets, if you don't have them. Their script is the source; don't invent content. Facts about laws and registers come from the team's evidence, never from you.
-3. **Read back the plan before you edit:** one line per slide, with its type and what it says. Wait for the team to confirm.
-4. **Edit both files in the same turn:** `presentation.html` and `notes.md`. Change only what the team asked for. Keep everything else as it is.
-5. **Check and preview.** Get the kit and run the check:
+2. **Ask: photos or interview?** For photos, ask for every page. For an interview, ask one frame at a time, using the frame's own prompt ("Danas ko mora šta", "Ime je ko…").
+3. **Work one page of the sheets at a time** (three or four frames). For each frame, read back in a few lines: the slide line, the speaker, the recording, and the start of the notes. Handwriting is hard to read: mark every word you're not sure of with [?] and ask. Wait for the team to confirm or correct.
+4. **Build those slides.** Edit `presentation.html` and `notes.md` in the same turn. Keep the team's words. Don't add content. Facts about laws and registers come only from the team's sheets and evidence.
+5. **Check and preview** after each page:
    ```
    git clone --depth 1 https://github.com/ga-servicedesign/mne-2026-deck-kit /tmp/kit
    python3 /tmp/kit/tools/build.py preview . /tmp/preview.html
    ```
-   Fix every problem it lists, or tell the team why one can stay (a recording not uploaded yet, for example).
-6. **Show the preview** as an artifact, so the team can click through it. Press P in it for presenter view with the notes. Videos don't play in the preview; they play in the viewer and in the final deck.
-7. **When the team approves, commit** `presentation.html` and `notes.md` to main. Never commit `preview.html`. Tell the driver the file names and that they're on main.
-8. **List what changed,** slide by slide, by number.
+   Fix what it lists, or tell the team why a problem can stay for now (a recording not uploaded yet). Show the preview as an artifact; press P in it for presenter view with the notes. Videos don't play in the preview.
+6. **When the team approves a page, commit** `presentation.html` and `notes.md` to main. Never commit `preview.html`. Tell the driver the file names and that they're on main. Then go on to the next page.
+7. **At the end:** count the words in the notes. About 130 words is one minute; the whole part should be 5 to 7 minutes. If it runs long, say which slides to cut words from. Words first, never the citizen.
+
+### Changing the slides later
+
+Same rules: say what you'll change, change only that, check, preview, commit. List what changed, slide by slide, by number.
 
 ### Recordings
 
-The driver uploads recordings to `recordings/` on GitHub (see `recording-guide.md`). After an upload, set each video slide's `src` to the exact file name in `recordings/`. Check the names match, letter for letter.
+The driver uploads recordings to `recordings/` on GitHub (see `recording-guide.md`). Names follow one pattern: the service prefix, a number, then a few lowercase words with hyphens, no spaces: `ID-1-confirm-address.mov`. The check lists any file with another name. If a name is wrong, ask the driver to upload it again under the right name and delete the old one on GitHub. Then set each video slide's `src` to the exact file name, letter for letter.
 
 ### Persona
 
@@ -194,3 +229,4 @@ Keys: → next · ← back · **P** presenter view with notes and a timer · **F
 ---
 
 v1.0 · 5:41 PM CET, Wednesday, December 09, 2026 · First version, with kit v1.0
+v1.1 · 5:57 PM CET, Wednesday, December 09, 2026 · Built from the Service Story Sheets: photos or interview, one page at a time; frame-to-slide map; recording names checked
