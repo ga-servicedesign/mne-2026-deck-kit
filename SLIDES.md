@@ -162,7 +162,7 @@ Also in the kit: `title`, `walk-in`, `all15` and `end`. They are for the opening
 
 - **One heading per slide, in order, numbered:** `## 1 · Team Move Home`, `## 2 · Principle 8`… Add or remove a slide, and add or remove its heading in the same turn. Renumber after it.
 - **Under each heading: the words the speaker says,** in Crnogorski, as they will say them. Put who speaks first if two people share the part: `Nina: …`.
-- **Mark the clicks.** On a question slide, write `[klik]` where the speaker clicks from Downe's wording to the question.
+- **Mark the clicks.** On Friday each speaker clicks their own slides at the presenting laptop, reading the notes in presenter view. Write `[klik]` where the speaker moves on: on a question slide, from Downe's wording to the question; on every slide, at the end.
 - **Time:** about 130 words a minute. A whole part is 650 to 900 words of notes, no more.
 - Replace every placeholder in square brackets. The check lists the ones left.
 
@@ -253,3 +253,4 @@ v1.0 · 5:41 PM CET, Wednesday, December 09, 2026 · First version, with kit v1.
 v1.1 · 5:57 PM CET, Wednesday, December 09, 2026 · Built from the Service Story Sheets: photos or interview, one page at a time; frame-to-slide map; recording names checked
 v1.2 · 6:02 PM CET, Wednesday, December 09, 2026 · Thursday timeline: build 08:00–11:00, first freeze 11:00, final freeze 15:00
 v1.3 · 6:18 PM CET, Wednesday, December 09, 2026 · Diagrams from the data story speakers' sketches ("Draw our diagram")
+v1.4 · 7:09 PM CET, Wednesday, December 09, 2026 · Speakers click their own slides; [klik] marks every move on; timeline slide type (opening)
