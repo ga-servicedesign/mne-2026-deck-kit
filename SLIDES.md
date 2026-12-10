@@ -96,7 +96,7 @@ Copy these. Change only the words and the file names.
 **persona**: the persona picture, name and one line.
 ```html
 <section data-type="persona">
-  <img src="persona/zoran-persona_v1-0.svg" alt="">
+  <img src="persona/zoran-persona_v1-0.png" alt="">
   <h2>Zoran</h2>
   <p class="cg">Vraća se kući nakon 20 godina u Švajcarskoj.</p>
   <p class="en">Coming home after 20 years in Switzerland.</p>

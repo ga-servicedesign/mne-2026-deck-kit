@@ -151,7 +151,7 @@ function build(s, i, n){
       const img = take(s, 'img'), name = take(s, 'h2');
       const grid = el('div', 'k-pgrid'), pic = el('div', 'k-pic'), txt = el('div', 'k-ptext');
       if (img && img.getAttribute('src')) { pic.append(img); img.alt = img.alt || ''; guardImg(img, pic, 'Ilustracija persone · Persona illustration'); }
-      else pic.append(ph('Ilustracija persone · Persona illustration', 'persona/[name]-persona_v1-0.svg'));
+      else pic.append(ph('Ilustracija persone · Persona illustration', 'persona/[name]-persona_v1-0.png'));
       if (name) txt.append(name); else warn(i, 'persona slide needs the persona’s name in <h2>.');
       txt.append(pair(cg, en)); grid.append(pic, txt);
       s.innerHTML = ''; s.append(grid); addLabel(LABEL[type]);
