@@ -10,7 +10,7 @@
 (function(){
 'use strict';
 
-const KIT_VERSION = '1.3.0';
+const KIT_VERSION = '1.3.1';
 
 /* Lou Downe's 15 principles: Downe's wording and the class's Crnogorski. */
 const P = {
@@ -155,6 +155,7 @@ function build(s, i, n){
       if (name) txt.append(name); else warn(i, 'persona slide needs the persona’s name in <h2>.');
       txt.append(pair(cg, en)); grid.append(pic, txt);
       s.innerHTML = ''; s.append(grid); addLabel(LABEL[type]);
+      if (s.dataset.ink === 'red') s.classList.add('k-ink-red');
       break; }
     case 'video': {
       const v = take(s, 'video'); const cap = el('div', 'k-cap'), box = el('div', 'k-vid');
