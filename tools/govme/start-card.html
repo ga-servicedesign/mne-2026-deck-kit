@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gov.me · prototip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@600&family=IBM+Plex+Mono&family=Inter:opsz,wght@14..32,400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#000; --ink-2:#555; --page:#FFFCF0; --surface:#FFF; --line:#CCC; --red:#E30000; --yellow:#FFC000; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 18px/28px Inter, Arial, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  .bar { background: var(--yellow); font: 13px/20px "IBM Plex Mono", monospace; padding: 12px 0; text-transform: uppercase; }
+  header { background: var(--red); color: #FFF; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .emblem svg { width: 38px; height: 44px; display: block; }
+  .word { font: 600 24px/32px Domine, Georgia, serif; letter-spacing: .01em; }
+  .tag { font: 13px/20px "IBM Plex Mono", monospace; }
+  h1 { font-weight: 600; font-size: 32px; line-height: 40px; margin: 32px 0 4px; }
+  h2 { font-weight: 600; font-size: 24px; line-height: 32px; margin: 0 0 4px; }
+  p { margin: 0 0 16px; }
+  .en { color: var(--ink-2); font-size: 16px; line-height: 24px; }
+  .notice { border-left: 8px solid var(--ink); background: var(--surface); padding: 16px; margin: 24px 0 32px; }
+  .notice p:last-child { margin: 0; }
+  .card { display: block; background: var(--surface); border: 2px solid var(--ink); padding: 16px; margin: 0 0 16px; color: inherit; text-decoration: none; }
+  .card:hover, .card:focus { outline: 4px solid var(--yellow); outline-offset: 0; }
+  .card .go { display: block; background: var(--ink); color: #FFF; font-weight: 600; text-align: center; padding: 12px 16px; margin-top: 8px; }
+  .team { font: 13px/20px "IBM Plex Mono", monospace; color: var(--ink-2); text-transform: uppercase; margin: 0 0 4px; }
+  ul { margin: 0 0 8px; padding-left: 20px; }
+  a { color: #1A4FA0; text-underline-offset: 3px; }
+  .door { display: inline-block; background: var(--ink); color: #FFF; font-weight: 600; padding: 12px 24px; text-decoration: none; margin: 8px 0 32px; }
+  footer { background: var(--yellow); margin-top: 40px; padding: 24px 0 40px; font: 13px/20px "IBM Plex Mono", monospace; }
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">PROTOTIP · PROTOTYPE · GM-START · v2.2</div></div>
+<header><div class="wrap brand"><span class="emblem" aria-hidden="true"><!--EMBLEM--></span><span class="word">GOV.ME</span><span class="tag">PROTOTIP</span></div></header>
+<main class="wrap">
+  <h1>Isprobajte novi gov.me</h1>
+  <p class="en">Try the new gov.me</p>
+
+  <div class="notice">
+    <p><strong>Ovo je prototip, nije prava usluga.</strong> Napravili su ga državni službenici na kursu UX dizajna u Podgorici, 2026. Ništa se ne šalje i ništa se ne čuva. Svi ljudi i podaci su izmišljeni. Ne unosite svoje prave podatke.</p>
+    <p class="en">This is a prototype, not a real service. Civil servants made it in a UX design course in Podgorica, 2026. Nothing is sent and nothing is stored. All the people and data are made up. Don’t type your real details.</p>
+  </div>
+
+  <h2>Izaberite građanina</h2>
+  <p class="en">Choose a citizen</p>
+
+  <a class="card" href="move-home/move-back-home/move-back-home_v2-2.html">
+    <p class="team">Team Move Home</p>
+    <h2>Zoran se vraća kući</h2>
+    <p>Poslije života u inostranstvu vraća se u Berane. Obnavlja ličnu kartu, pa bira ljekara.</p>
+    <p class="en">After years abroad, he moves back to Berane. He renews his ID card, then chooses a doctor.</p>
+    <span class="go">Počnite sa Zoranom · Start with Zoran</span>
+  </a>
+
+  <a class="card" href="register-rental/register-rental-property/register-rental-property_v2-2.html">
+    <p class="team">Team Register Rental</p>
+    <h2>Saša izdaje smještaj</h2>
+    <p>Jednom registruje smještaj, pa prijavljuje goste za svaki boravak.</p>
+    <p class="en">He registers his property once, then registers the guests for each stay.</p>
+    <span class="go">Počnite sa Sašom · Start with Saša</span>
+  </a>
+
+  <a class="card" href="welcome-baby/get-financial-support/get-financial-support_v2-2.html">
+    <p class="team">Team Welcome Baby</p>
+    <h2>Marku se rodila Ana</h2>
+    <p>Živi u Podgorici. Traži finansijsku podršku, zakazuje posjetu medicinske sestre i bira doktora za bebu.</p>
+    <p class="en">He lives in Podgorica. He applies for financial support, books a nurse visit and chooses a doctor for the baby.</p>
+    <span class="go">Počnite sa Markom · Start with Marko</span>
+  </a>
+
+  <h2>Ili počnite od početne stranice</h2>
+  <p class="en">Or start from the home page</p>
+  <a class="door" href="gov-me.html">gov.me</a>
+
+  <h2>Sve usluge</h2>
+  <p class="en">All services</p>
+  <ul>
+    <li><a href="move-home/renew-id-card/renew-id-card_v2-2.html">Obnovite ličnu kartu</a> · Renew your ID card</li>
+    <li><a href="move-home/choose-a-doctor/choose-a-doctor_v2-2.html">Izaberite ljekara</a> · Choose a doctor</li>
+    <li><a href="register-rental/register-rental-property/register-rental-property_v2-2.html">Registrujte smještaj za izdavanje</a> · Register your rental property</li>
+    <li><a href="register-rental/register-guests/register-guests_v2-2.html">Prijavite goste</a> · Register your guests</li>
+    <li><a href="welcome-baby/get-financial-support/get-financial-support_v2-2.html">Ostvarite finansijsku podršku</a> · Get financial support</li>
+    <li><a href="welcome-baby/book-a-nurse-visit/book-a-nurse-visit_v2-2.html">Zakažite posjetu medicinske sestre</a> · Book a nurse visit</li>
+    <li><a href="welcome-baby/choose-a-doctor/choose-a-doctor_v2-2.html">Izaberite doktora za bebu</a> · Choose a doctor for the baby</li>
+  </ul>
+</main>
+<footer><div class="wrap">General Assembly · ReSPA · Podgorica, 11. decembar 2026. Crne Gore DS. Prototip za učenje, ne prava usluga Vlade Crne Gore. · A learning prototype, not a real Government of Montenegro service.</div></footer>
+</body>
+</html>
