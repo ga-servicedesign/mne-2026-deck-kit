@@ -17,8 +17,8 @@ TYPES = ['title', 'walk-in', 'timeline', 'divider', 'question', 'own-question', 
          'then-now', 'points', 'diagram', 'all15', 'end']
 ALLOWED_CLASSES = {'cg', 'en', 'accent', 'kicker', 'then', 'now'}
 VIDEO_LIMIT = 25 * 1024 * 1024
-PREFIXES = {'ID', 'CD', 'RP', 'RG', 'FS', 'NV', 'DR'}
-REC_NAME = re.compile(r'^([A-Z]{2})-(\d+)-[a-z0-9]+(?:-[a-z0-9]+)*\.(mov|mp4|m4v)$')
+PREFIXES = {'ID', 'CD', 'RP', 'RG', 'FS', 'NV', 'DR', 'WB'}
+REC_NAME = re.compile(r'^([A-Z]{2})-(\d+)-[a-z0-9_]+(?:-[a-z0-9_]+)*\.(mov|mp4|m4v)$')
 
 SECTION_RE = re.compile(r'<section\b([^>]*)>(.*?)</section>', re.S | re.I)
 ATTR_RE = lambda name: re.compile(r'\b' + re.escape(name) + r'\s*=\s*"([^"]*)"', re.I)
