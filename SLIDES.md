@@ -22,8 +22,8 @@ Each part runs 5 to 7 minutes.
 | --- | --- |
 | 08:00–12:00 | Teams build their parts from the story sheets. Drivers upload the recordings. |
 | **12:00 · first freeze** (moved from 11:00) | Stop changing `presentation.html` and `notes.md`. Sean joins the parts into one deck and the class rehearses it. |
-| After the rehearsal, until 15:00 | Fix what the rehearsal showed. Only those fixes. |
-| **15:00 · final freeze** | Last changes are in. Sean joins the final deck. After 15:00, any change goes through Sean. |
+| After the rehearsal, until 16:00 (extended from 15:00) | Fix what the rehearsal showed. Only those fixes. |
+| **16:00 · final freeze** (extended from 15:00) | Last changes are in. Sean joins the final deck. After 16:00, any change goes through Sean. |
 
 Claude: if a team asks for a change after a freeze, say the time and suggest a message to Sean in the team's Slack channel. Between 12:00 and the end of the rehearsal, make no changes.
 
@@ -269,3 +269,4 @@ v1.4 · 7:09 PM CET, Wednesday, December 09, 2026 · Speakers click their own sl
 v1.5 · 8:42 AM CET, Thursday, December 10, 2026 · Fresh note sheets, one per slide, photographed into sheets/ (NA EKRANU, GOVORIM, GOVORI)
 v1.6 · 11:02 AM CET, Thursday, December 10, 2026 · First freeze moved to 12:00; teams build until noon
 v1.7 · 12:30 PM CET, Thursday, December 10, 2026 · Kit 1.2.0: question slides paper to black, own questions black, photo and principles slide types, walk-in welcome
+v1.8 · 3:05 PM CET, Thursday, December 10, 2026 · Final freeze extended to 16:00; teams fix rehearsal notes until then
