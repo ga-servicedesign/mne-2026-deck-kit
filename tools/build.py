@@ -200,6 +200,7 @@ def assemble(out_dir, parts):
         shutil.copy(os.path.join(KIT, 'fonts', f), os.path.join(out_dir, 'fonts', f))
     css, js = kit_inline(fonts_inline=False)
     all_secs, notes_md, problems = [], ['# Presenter notes · December 11\n\nOne heading per slide, in running order.\n'], []
+    txt = []
     n = 0
     for part in parts:
         name = os.path.basename(os.path.normpath(part['repo'])).replace('mne-2026-', '')
@@ -208,6 +209,7 @@ def assemble(out_dir, parts):
         team = attr(part['body_attrs'], 'data-team', '')
         who = attr(part['body_attrs'], 'data-speakers', '')
         notes_md.append('\n---\n\n# %s%s\n' % (team or tag, (' · ' + who) if who else ''))
+        txt.append('\n' + '=' * 60 + '\n' + ('%s%s' % (team or tag, (' · ' + who) if who else '')).upper() + '\n' + '=' * 60 + '\n')
         pnotes = parse_notes(part['notes_md'] or '')
 
         def move(m, tag=tag, repo=part['repo']):
@@ -232,11 +234,28 @@ def assemble(out_dir, parts):
             text = pnotes[i]['text'] if i < len(pnotes) else ''
             t = attr(a, 'data-type', '')
             notes_md.append('## %d · %s\n\n%s\n' % (n, t, text or '(no notes)'))
+            mm = (re.search(r'<h1[^>]*>(.*?)</h1>', b, re.S) or re.search(r'<h2[^>]*>(.*?)</h2>', b, re.S)
+                  or re.search(r'<p class="cg"[^>]*>(.*?)</p>', b, re.S) or re.search(r'<span class="cg"[^>]*>(.*?)</span>', b, re.S) or re.search(r'<p(?: [^>]*)?>(.*?)</p>', b, re.S))
+            screen = re.sub(r'<[^>]+>', '', re.sub(r'</span>\s*<span[^>]*>', ' / ', mm.group(1))) if mm else ''
+            screen = html.unescape(re.sub(r'\s+', ' ', screen)).strip()
+            pr = attr(a, 'data-principle', '')
+            media = SRC_RE.search(b)
+            bits = []
+            if pr: bits.append('principle %s' % pr)
+            if screen: bits.append(screen if len(screen) <= 110 else screen[:107].rsplit(' ', 1)[0] + '…')
+            if t == 'video' and media: bits.append('▶ ' + os.path.basename(media.group(2)))
+            ph = (not text) or re.fullmatch(r'\[.*\]', text, re.S)
+            body_txt = '(no notes yet)' if ph else '\n'.join('    ' + ln for ln in text.splitlines())
+            txt.append('\n%d · %s\n  On screen: %s\n\n%s\n' % (n, t, ' · '.join(bits) or '—', body_txt))
     doc = page('December 11 · Šta ako…?', ' data-final="1"', '\n\n'.join(all_secs), css, js)
     with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(doc)
     with open(os.path.join(out_dir, 'presenter-notes.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(notes_md))
+    import time
+    stamp = time.strftime('%H:%M %A %d %B %Y', time.localtime())
+    with open(os.path.join(out_dir, 'presenter-notes.txt'), 'w', encoding='utf-8') as f:
+        f.write('DECEMBER 11 · PRESENTER NOTES\n%d slides, in running order. Assembled %s.\n[click] means press the arrow key.\n' % (n, stamp) + ''.join(txt))
     return n, problems
 
 
