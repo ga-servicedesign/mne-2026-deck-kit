@@ -7,7 +7,7 @@ The December 11 presentation is one deck in seven parts. Each part lives in its 
 | Part | Repo | Speakers |
 | --- | --- | --- |
 | Opening | mne-2026-opening | Sean |
-| Team Move Home | mne-2026-move-home | Nina · Zarija |
+| Team Move Home | mne-2026-move-home | Nina |
 | Team Register Rental | mne-2026-register-rental | Aleksandra · Milica |
 | Team Welcome Baby | mne-2026-welcome-baby | Ivana · Maja |
 | Data story | mne-2026-data | Radovan · Tamara |
