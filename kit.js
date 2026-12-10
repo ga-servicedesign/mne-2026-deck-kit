@@ -10,7 +10,7 @@
 (function(){
 'use strict';
 
-const KIT_VERSION = '1.3.2';
+const KIT_VERSION = '1.3.3';
 
 /* Lou Downe's 15 principles: Downe's wording and the class's Crnogorski. */
 const P = {
@@ -220,8 +220,17 @@ function build(s, i, n){
   if (s.dataset.hadClass) warn(i, 'removed classes the kit doesn’t know: ' + s.dataset.hadClass);
   s.querySelectorAll('[data-had-class]').forEach(x => warn(i, 'removed classes the kit doesn’t know: ' + x.dataset.hadClass));
   if (who && !['title', 'walk-in', 'timeline', 'end'].includes(type)) s.append(el('div', 'k-who', esc(who)));
-  s.append(el('div', 'k-sn', (i + 1) + ' / ' + n));
+  /* In the joined deck, the corner shows both numbers: the deck's and the part's own (as in the part's notes.md),
+     e.g. "52 / 76 · Data story 7", so a change request finds its slide in either place. */
+  let sn = (i + 1) + ' / ' + n;
+  const part = s.dataset.part;
+  if (part) {
+    let k = 1; for (let p = s.previousElementSibling; p && p.dataset && p.dataset.part === part; p = p.previousElementSibling) k++;
+    sn += ' · ' + (PART_NAMES[part] || part.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase())) + ' ' + k;
+  }
+  s.append(el('div', 'k-sn', esc(sn)));
 }
+const PART_NAMES = {'opening': 'Opening', 'move-home': 'Move Home', 'register-rental': 'Register Rental', 'welcome-baby': 'Welcome Baby', 'data': 'Data story', 'closing': 'Closing', 'opening-finale': 'Thank you'};
 
 /* A diagram SVG (inlined by build.py) goes into its own shadow root, so its styles and ids stay its own.
    Every arrow (a line or path with a marker) gets a lit red path of dots running along it while the slide is on screen. */
