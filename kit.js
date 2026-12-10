@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 
-const KIT_VERSION = '1.1';
+const KIT_VERSION = '1.1.1';
 
 /* Lou Downe's 15 principles: Downe's wording and the class's Crnogorski. */
 const P = {

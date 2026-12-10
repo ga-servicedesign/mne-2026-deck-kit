@@ -136,9 +136,9 @@ body.names .k-who{display:block}
 
 /* ---------- diagram (full frame) ---------- */
 .t-diagram{padding:60px}
-.t-diagram .k-dhead{display:flex;gap:28px;align-items:baseline;margin-bottom:32px;padding-top:80px}
-.t-diagram h2{font-size:64px;line-height:1.1}
-.t-diagram .k-dhead .en{margin:0}
+.t-diagram .k-dhead{padding-top:80px;margin-bottom:28px}
+.t-diagram h2{font-size:64px;line-height:1.1;white-space:nowrap}
+.t-diagram .k-dhead .en{margin:8px 0 0}
 .t-diagram .k-dimg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .t-diagram .k-dimg img{max-width:100%;max-height:100%;object-fit:contain}
 
