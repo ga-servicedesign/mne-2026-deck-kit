@@ -60,20 +60,20 @@ body.names .k-who{display:block}
 @media (prefers-reduced-motion:reduce){.t-walk-in h1,.t-walk-in h1 .accent{animation:none}.t-walk-in h1:has(> .en) > span{animation:none}.t-walk-in h1:has(> .en) > .cg{opacity:1}}
 
 /* ---------- timeline (walk-in: the course so far) ---------- */
-.t-timeline{padding:60px 120px 60px}
+.t-timeline{padding:60px 60px 60px}
 .t-timeline h2{font-size:96px;line-height:1.05;letter-spacing:-.02em}
 .t-timeline h2 + *{margin-top:0}
-.k-track{position:relative;flex:1;margin:0 40px}
-.k-line{position:absolute;left:0;right:0;top:50%;height:4px;background:#000;transform:translateY(-2px)}
+.k-track{position:relative;flex:1;margin:0 30px}
+.k-line{position:absolute;left:0;right:0;top:50%;height:6px;background:#000;transform:translateY(-3px)}
 .k-ms{position:absolute;top:50%;width:0;opacity:0;animation:k-in .6s ease forwards}
-.k-dot{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--accent)}
-.k-mlabel{position:absolute;left:-150px;width:300px;text-align:center;font-size:30px;line-height:1.2}
-.k-ms.above .k-mlabel{bottom:36px}
-.k-ms.below .k-mlabel{top:36px}
+.k-dot{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:#fff;border:6px solid var(--accent)}
+.k-mlabel{position:absolute;left:-160px;width:320px;text-align:center;font-size:42px;line-height:1.12;letter-spacing:-.01em}
+.k-ms.above .k-mlabel{bottom:48px}
+.k-ms.below .k-mlabel{top:48px}
 .k-ms.first .k-mlabel{left:-20px;text-align:left}
 .k-ms.last .k-mlabel{left:auto;right:-20px;text-align:right}
-.k-mlabel b{display:block;font-weight:400;color:var(--accent);margin-bottom:6px}
-.k-mlabel .en{font-size:24px!important;margin-top:4px!important;display:block}
+.k-mlabel b{display:block;font-weight:400;font-size:50px;color:var(--accent);margin-bottom:6px}
+.k-mlabel .en{font-size:30px!important;margin-top:4px!important;display:block}
 .t-timeline .k-timer{position:absolute;top:60px;right:120px;font-size:96px;font-variant-numeric:tabular-nums}
 @keyframes k-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.k-ms{animation:none;opacity:1}}
@@ -141,9 +141,9 @@ body.names .k-who{display:block}
 .t-persona .k-ptext .cg{font-size:64px;line-height:1.25;letter-spacing:-.01em}
 
 /* ---------- video (full screen) ---------- */
-.t-video{padding:0 60px 40px}
-.t-video .k-cap{padding:56px 0 28px;line-height:1.2;max-height:220px;overflow:hidden}
-.t-video .k-cap .cg{font-size:48px;display:inline}
+.t-video{padding:0 40px 24px}
+.t-video .k-cap{padding:36px 20px 16px;line-height:1.2;max-height:150px;overflow:hidden}
+.t-video .k-cap .cg{font-size:44px;display:inline}
 .t-video .k-cap .en{display:inline;margin:0 0 0 24px}
 .t-video .k-vid{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff}
 .t-video video{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;display:block;background:#fff}
@@ -219,3 +219,60 @@ body.presenter #k-pv{display:grid;position:fixed;inset:0;grid-template-columns:6
 body.presenter #deck{position:absolute;top:0;left:0;transform-origin:0 0}
 .k-clone{width:1920px;height:1080px;position:absolute;top:0;left:0;transform-origin:0 0}
 body.presenter .k-notes,body.presenter .k-hint{display:none!important}
+
+/* ---------- 1.3.0 ---------- */
+/* video without a caption: the recording takes the whole slide height */
+.t-video.k-nocap .k-cap{display:none}
+.t-video.k-nocap{padding:24px 40px}
+/* phone recording (taller than wide): caption left, phone right, full height */
+.t-video.k-portrait{flex-direction:row;align-items:center;gap:80px;padding:24px 120px 24px 120px}
+.t-video.k-portrait .k-cap{flex:1;max-height:none;padding:0;align-self:center}
+.t-video.k-portrait .k-cap .cg{display:block;font-size:80px;line-height:1.1;letter-spacing:-.02em}
+.t-video.k-portrait .k-cap .en{display:block;margin:32px 0 0;font-size:48px}
+.t-video.k-portrait .k-vid{flex:none;height:100%;align-self:stretch}
+.t-video.k-portrait video{height:100%;width:auto}
+/* full-bleed video (data-full): the outro slideshow */
+.t-video.k-full{padding:0}
+.t-video.k-full .k-vid{position:absolute;inset:0;background:#000}
+.t-video.k-full video{width:100%;height:100%;object-fit:cover;background:#000}
+.t-video.k-full .k-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;max-height:none;padding:160px 60px 60px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.6))}
+.t-video.k-full .k-cap .cg{color:#fff;font-size:72px}
+.t-video.k-full .k-cap .en{color:rgba(255,255,255,.85)}
+.t-video.k-full .k-sn,.t-video.k-full .k-who{display:none!important}
+
+/* diagram: bigger, close to full frame */
+.t-diagram{padding:150px 40px 32px}
+.t-diagram .k-dhead{padding-top:0;margin-bottom:16px}
+.t-diagram h2{font-size:56px}
+.t-diagram .k-dhead .en{font-size:36px}
+.t-diagram .k-dimg{width:100%}
+.k-svghost{width:100%;height:100%}
+
+/* points that build one at a time (data-build) */
+.k-build .k-bi{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.k-build .k-bi.k-on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.k-build .k-bi{transition:none}}
+
+/* recommendation with its count (data-count="1/5"), on light paper */
+.t-statement.k-rec{background:var(--paper)}
+.k-count{font-size:200px;line-height:1;letter-spacing:-.04em;color:var(--accent);margin-bottom:56px;font-variant-numeric:tabular-nums}
+.k-count b{font-weight:400}
+.k-count span{font-size:96px;color:var(--grey);margin-left:16px;letter-spacing:0}
+.t-statement.k-rec .cg{font-size:104px;max-width:1640px}
+
+/* distinct sections: a band across the top; data story in black, closing in GA Red */
+.k-sec-data::before,.k-sec-closing::before{content:'';position:absolute;top:0;left:0;right:0;height:var(--band);background:#000;z-index:3}
+.k-sec-closing::before{background:var(--accent)}
+.k-sec-data .k-label,.k-sec-closing .k-label{opacity:1;color:var(--grey)}
+.k-sec-data.t-divider{background:var(--paper)}
+.k-sec-data.t-diagram{background:#fff}
+/* closing opens and ends on GA Red */
+.k-sec-closing.t-divider,.k-sec-closing.t-end{background:var(--accent);color:#fff}
+.k-sec-closing.t-divider .en,.k-sec-closing.t-end .en{color:rgba(255,255,255,.8)}
+.k-sec-closing.t-divider::before,.k-sec-closing.t-end::before{display:none}
+.k-sec-closing.t-end{justify-content:center;align-items:center;text-align:center}
+.k-sec-closing.t-end h1{font-size:260px;line-height:.95}
+.k-sec-closing.t-end h1 .accent{color:#fff;text-decoration:underline;text-decoration-thickness:14px;text-underline-offset:24px}
+.k-sec-closing.t-end .en{font-size:64px;margin-top:56px}
+.k-sec-closing.t-end .k-org,.k-sec-closing.t-end .k-copy{color:#fff}
+.k-sec-closing .k-sn{z-index:4}

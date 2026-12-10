@@ -149,6 +149,25 @@ def data_uri(path):
         return 'data:%s;base64,%s' % (mt, base64.b64encode(f.read()).decode())
 
 
+IMG_SVG_RE = re.compile(r'<img\b[^>]*?\bsrc\s*=\s*"([^"]+\.svg)"[^>]*>', re.I)
+
+
+def inline_svgs(body, repo):
+    """Diagram SVGs go into the page as <template data-k-svg>, so the kit can light up their arrows.
+    The picture still works if the kit can't: it falls back to the image."""
+    def sub(m):
+        src = m.group(1)
+        f = os.path.join(repo, src)
+        if re.match(r'^(https?:|data:)', src) or not os.path.exists(f):
+            return m.group(0)
+        svg = read(f)
+        svg = re.sub(r'<\?xml[^>]*\?>|<!DOCTYPE[^>]*>|<!--.*?-->', '', svg, flags=re.S)
+        svg = re.sub(r'<script\b.*?</script>', '', svg, flags=re.S | re.I)
+        svg = re.sub(r'\son\w+\s*=\s*"[^"]*"', '', svg)
+        return '<template data-k-svg>%s</template>' % svg.strip()
+    return IMG_SVG_RE.sub(sub, body)
+
+
 def kit_inline(fonts_inline):
     css = read(os.path.join(KIT, 'kit.css'))
     if fonts_inline:
@@ -185,7 +204,7 @@ def preview(part, out):
         if not re.match(r'^(https?:|data:)', src) and os.path.exists(f) and not src.lower().endswith(('.mov', '.mp4', '.m4v', '.webm')):
             return m.group(1) + data_uri(f) + m.group(3)
         return m.group(0)
-    body = '\n'.join('<section%s>%s</section>' % (a, SRC_RE.sub(inline, b)) for a, b in secs)
+    body = '\n'.join('<section%s>%s</section>' % (a, SRC_RE.sub(inline, inline_svgs(b, repo) if attr(a, 'data-type', '') == 'diagram' else b)) for a, b in secs)
     title = re.search(r'<title>(.*?)</title>', part['doc'], re.S)
     doc = page((title.group(1) if title else 'Preview') + ' · preview', part['body_attrs'], body, css, js)
     with open(out, 'w', encoding='utf-8') as f:
@@ -230,6 +249,8 @@ def assemble(out_dir, parts):
             if who and 'data-speakers=' not in a:
                 a += ' data-speakers="%s"' % html.escape(who, quote=True)
             a += ' data-part="%s"' % tag
+            if attr(a, 'data-type', '') == 'diagram':
+                b = inline_svgs(b, part['repo'])
             all_secs.append('<!-- %d · %s -->\n<section%s>%s</section>' % (n, tag, a, SRC_RE.sub(move, b)))
             text = pnotes[i]['text'] if i < len(pnotes) else ''
             t = attr(a, 'data-type', '')

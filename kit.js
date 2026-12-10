@@ -4,11 +4,13 @@
    - Fills in Downe's wording for numbered questions, labels, speaker names and slide numbers.
    - Loads presenter notes from notes.md (or data-notes, after build.py).
    - Keys: → ← move · P presenter view · F fullscreen · N notes · S speakers · R replay video · T walk-in timer · C check panel
+   - 1.3.0: points build one by one (data-build), recommendation count (data-count="1/5"), phone videos beside their caption,
+     full-bleed video (data-full), diagrams from inline SVG with lit flow paths, distinct data story and closing sections.
    Change the look in kit.css, never in a part file. */
 (function(){
 'use strict';
 
-const KIT_VERSION = '1.2.0';
+const KIT_VERSION = '1.3.0';
 
 /* Lou Downe's 15 principles: Downe's wording and the class's Crnogorski. */
 const P = {
@@ -160,12 +162,20 @@ function build(s, i, n){
       if (v && v.getAttribute('src')) {
         v.muted = true; v.playsInline = true; v.preload = 'auto'; v.removeAttribute('controls'); v.removeAttribute('autoplay');
         box.append(v); guardVideo(v, box, '▶ Snimak ekrana · Screen recording');
+        /* A phone recording (taller than wide) sits beside its caption: text left, video right. */
+        const orient = () => { if (v.videoHeight > v.videoWidth) s.classList.add('k-portrait'); };
+        v.addEventListener('loadedmetadata', orient); if (v.readyState >= 1) orient();
+        if (s.dataset.orient === 'portrait') s.classList.add('k-portrait');
       } else box.append(ph('▶ Snimak ekrana · Screen recording', 'recordings/[PREFIX]-[n]-[words].mov'));
       s.innerHTML = ''; s.append(cap, box);
+      if (s.dataset.full != null) s.classList.add('k-full');
+      if (!cg && !en) s.classList.add('k-nocap');
       break; }
-    case 'statement':
+    case 'statement': {
+      const c = (s.dataset.count || '').split('/').map(x => x.trim());
+      if (c[0]) { s.classList.add('k-rec'); s.prepend(el('div', 'k-count', '<b>' + esc(c[0]) + '</b>' + (c[1] ? '<span>/ ' + esc(c[1]) + '</span>' : ''))); }
       addLabel(LABEL[type]);
-      break;
+      break; }
     case 'then-now': {
       const then = take(s, '.then'), now = take(s, '.now');
       if (!then || !now) warn(i, 'then-now slide needs <div class="then"> and <div class="now">.');
@@ -175,13 +185,16 @@ function build(s, i, n){
     case 'points': {
       const items = s.querySelectorAll('li');
       if (items.length > 5) warn(i, 'points slide has ' + items.length + ' points. Five at most: split it into two slides.');
+      if (s.dataset.build != null) { s.classList.add('k-build'); items.forEach(li => li.classList.add('k-bi')); }
       addLabel('');
       break; }
     case 'diagram': {
       const img = take(s, 'img'), head = take(s, 'h2');
       const top = el('div', 'k-dhead'), box = el('div', 'k-dimg');
       if (head) top.append(head); if (en) top.append(en);
-      if (img && img.getAttribute('src')) { box.append(img); guardImg(img, box, 'Dijagram · Diagram'); }
+      const tpl = take(s, 'template[data-k-svg]');
+      if (tpl) { box.append(svgHost(tpl.innerHTML)); }
+      else if (img && img.getAttribute('src')) { box.append(img); guardImg(img, box, 'Dijagram · Diagram'); }
       else box.append(ph('Dijagram · Diagram', 'diagrams/[name].svg'));
       s.innerHTML = ''; s.append(top, box); addLabel('');
       break; }
@@ -200,10 +213,40 @@ function build(s, i, n){
       s.innerHTML = ''; s.append(g); addLabel(LABEL[type]);
       break; }
   }
+  const tm = (team || '').toLowerCase();
+  const sec = /closing|zatvaranje/.test(tm) ? 'closing' : /data story|podacima/.test(tm) ? 'data' : '';
+  if (sec) s.classList.add('k-sec-' + sec);
   if (s.dataset.hadClass) warn(i, 'removed classes the kit doesn’t know: ' + s.dataset.hadClass);
   s.querySelectorAll('[data-had-class]').forEach(x => warn(i, 'removed classes the kit doesn’t know: ' + x.dataset.hadClass));
   if (who && !['title', 'walk-in', 'timeline', 'end'].includes(type)) s.append(el('div', 'k-who', esc(who)));
   s.append(el('div', 'k-sn', (i + 1) + ' / ' + n));
+}
+
+/* A diagram SVG (inlined by build.py) goes into its own shadow root, so its styles and ids stay its own.
+   Every arrow (a line or path with a marker) gets a lit red path of dots running along it while the slide is on screen. */
+const FLOW_CSS = ':host{display:flex;width:100%;height:100%;align-items:center;justify-content:center}' +
+  'svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%}' +
+  '.k-flow{opacity:0;fill:none}' +
+  ':host([data-on]) .k-flow{animation:k-fin .5s ease forwards,k-march 1.1s linear infinite}' +
+  '@keyframes k-fin{to{opacity:1}}@keyframes k-march{to{stroke-dashoffset:-32}}' +
+  '@media (prefers-reduced-motion:reduce){:host([data-on]) .k-flow{animation:k-fin .5s ease forwards}}';
+function svgHost(markup){
+  const host = el('div', 'k-svghost');
+  let root; try { root = host.attachShadow({mode: 'open'}); } catch (e) { root = host; }
+  root.innerHTML = '<style>' + FLOW_CSS + '</style>' + markup;
+  root.querySelectorAll('script,foreignObject').forEach(n => n.remove());
+  const arrows = [...root.querySelectorAll('line,path,polyline')].filter(n => !n.closest('marker,defs') &&
+    (n.getAttribute('marker-end') || n.getAttribute('marker-start')));
+  arrows.forEach((n, k) => {
+    const c = n.cloneNode(false);
+    c.removeAttribute('marker-end'); c.removeAttribute('marker-start'); c.removeAttribute('marker-mid'); c.removeAttribute('class'); c.removeAttribute('id');
+    const w = parseFloat(n.getAttribute('stroke-width') || (n.parentNode && n.parentNode.getAttribute && n.parentNode.getAttribute('stroke-width')) || '2') || 2;
+    c.setAttribute('stroke', '#FF2735'); c.setAttribute('stroke-width', String(Math.max(3, w * 1.7)));
+    c.setAttribute('stroke-dasharray', '0.1 16'); c.setAttribute('stroke-linecap', 'round');
+    c.setAttribute('class', 'k-flow'); c.style.animationDelay = (0.2 + k * 0.08) + 's, 0s';
+    n.after(c);
+  });
+  return host;
 }
 
 function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
@@ -260,30 +303,40 @@ function init(opts){
       else { try { v.pause(); } catch (e) {} } });
   }
   function render(){
-    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    slides.forEach((s, k) => { s.classList.toggle('active', k === cur);
+      s.querySelectorAll('.k-svghost').forEach(h => { if (k === cur) h.setAttribute('data-on', ''); else h.removeAttribute('data-on'); }); });
     if (nv) notesEl.textContent = slides[cur].dataset.notes || '';
     media();
     if (presenter) renderPV();
   }
-  const two = k => slides[k] && slides[k].classList.contains('two');
-  function sync(){ const st = slides[cur].classList.contains('step2');
+  /* Steps inside a slide: a question has two (principle, then question); a build list has one per point. */
+  const stepsOf = s => s.classList.contains('two') ? 2 : s.classList.contains('k-build') ? s.querySelectorAll('.k-bi').length + 1 : 1;
+  function setStep(s, k){ k = Math.max(0, Math.min(k, stepsOf(s) - 1)); s.dataset.step = String(k);
+    if (s.classList.contains('two')) s.classList.toggle('step2', k >= 1);
+    if (s.classList.contains('k-build')) s.querySelectorAll('.k-bi').forEach((li, j) => li.classList.toggle('k-on', j < k)); }
+  const stepOf = s => parseInt(s.dataset.step || '0', 10);
+  slides.forEach(s => setStep(s, 0));
+  function sync(){ const st = stepOf(slides[cur]);
     try { bc && bc.postMessage({i: cur, st: st}); } catch (e) {}
     try { localStorage.setItem(KEY, JSON.stringify({i: cur, st: st, t: Date.now()})); } catch (e) {} }
   function next(){
-    if (two(cur) && !slides[cur].classList.contains('step2')) { slides[cur].classList.add('step2'); sync(); if (presenter) renderPV(); return; }
-    if (cur + 1 < slides.length) { slides[cur + 1].classList.remove('step2'); show(cur + 1); }
+    const s = slides[cur];
+    if (stepOf(s) < stepsOf(s) - 1) { setStep(s, stepOf(s) + 1); sync(); if (presenter) renderPV(); return; }
+    if (cur + 1 < slides.length) { setStep(slides[cur + 1], 0); show(cur + 1); }
   }
   function prev(){
-    if (two(cur) && slides[cur].classList.contains('step2')) { slides[cur].classList.remove('step2'); sync(); if (presenter) renderPV(); return; }
-    if (cur > 0) { slides[cur - 1].classList.add('step2'); show(cur - 1); }
+    const s = slides[cur];
+    if (stepOf(s) > 0) { setStep(s, stepOf(s) - 1); sync(); if (presenter) renderPV(); return; }
+    if (cur > 0) { const p = slides[cur - 1]; setStep(p, stepsOf(p) - 1); show(cur - 1); }
   }
+  const remoteStep = st => typeof st === 'number' ? st : st === true ? 1 : 0;
   function show(i, remote){ cur = Math.max(0, Math.min(i, slides.length - 1)); render(); if (!remote) sync(); try { history.replaceState(null, '', '#' + (cur + 1) + (presenter ? '-presenter' : '')); } catch (e) {} }
   function setNames(on, remote){ names = on; document.body.classList.toggle('names', on); $('k-pvNames').textContent = on ? 'Hide speakers' : 'Show speakers'; if (!remote) { try { bc && bc.postMessage({names: on}); } catch (e) {} } }
   if (bc) bc.onmessage = e => { const d = e.data || {};
     if (typeof d.names === 'boolean' && d.names !== names) setNames(d.names, true);
-    if (typeof d.i === 'number') { if (d.i !== cur) show(d.i, true); if (typeof d.st === 'boolean') { slides[cur].classList.toggle('step2', d.st); if (presenter) renderPV(); } } };
+    if (typeof d.i === 'number') { if (d.i !== cur) show(d.i, true); if (d.st != null) { setStep(slides[cur], remoteStep(d.st)); if (presenter) renderPV(); } } };
   window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue) return;
-    try { const d = JSON.parse(e.newValue); if (d.i !== cur) show(d.i, true); if (typeof d.st === 'boolean') slides[cur].classList.toggle('step2', d.st); } catch (x) {} });
+    try { const d = JSON.parse(e.newValue); if (d.i !== cur) show(d.i, true); if (d.st != null) setStep(slides[cur], remoteStep(d.st)); } catch (x) {} });
 
   function fit(node, box){ const r = box.getBoundingClientRect(), sc = Math.min(r.width / 1920, r.height / 1080);
     node.style.transform = 'translate(' + (r.width - 1920 * sc) / 2 + 'px,' + (r.height - 1080 * sc) / 2 + 'px) scale(' + sc + ')'; }
