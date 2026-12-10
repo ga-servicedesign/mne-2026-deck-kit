@@ -154,7 +154,18 @@ Copy these. Change only the words and the file names.
 </section>
 ```
 
-Also in the kit: `title`, `walk-in`, `all15` and `end`. They are for the opening and the closing; your starter file has them where they're needed.
+**photo**: one photo, full bleed, with a heading and a line over a dark fade at the bottom.
+```html
+<section data-type="photo">
+  <img src="pictures/team.jpg" alt="">
+  <h2>Team Move Home</h2>
+  <p class="en">Nina · Saida · Danijela</p>
+</section>
+```
+
+How it looks: every question slide starts on warm paper, with the principle and the Good Services cover, then turns black as the "What if…?" comes in. Own questions are black. Nothing to add in your file: the kit does it.
+
+Also in the kit: `title`, `walk-in`, `timeline`, `principles`, `all15` and `end`. They are for the opening and the closing. A `walk-in` with `<h1><span class="cg">Dobrodošli</span><span class="en">Welcome</span></h1>` fades between the two words.
 
 ---
 
@@ -257,3 +268,4 @@ v1.3 · 6:18 PM CET, Wednesday, December 09, 2026 · Diagrams from the data stor
 v1.4 · 7:09 PM CET, Wednesday, December 09, 2026 · Speakers click their own slides; [klik] marks every move on; timeline slide type (opening)
 v1.5 · 8:42 AM CET, Thursday, December 10, 2026 · Fresh note sheets, one per slide, photographed into sheets/ (NA EKRANU, GOVORIM, GOVORI)
 v1.6 · 11:02 AM CET, Thursday, December 10, 2026 · First freeze moved to 12:00; teams build until noon
+v1.7 · 12:30 PM CET, Thursday, December 10, 2026 · Kit 1.2.0: question slides paper to black, own questions black, photo and principles slide types, walk-in welcome

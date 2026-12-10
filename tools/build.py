@@ -14,7 +14,7 @@ import base64, html, mimetypes, os, re, shutil, sys
 
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TYPES = ['title', 'walk-in', 'timeline', 'divider', 'question', 'own-question', 'persona', 'video', 'statement',
-         'then-now', 'points', 'diagram', 'all15', 'end']
+         'then-now', 'points', 'diagram', 'photo', 'principles', 'all15', 'end']
 ALLOWED_CLASSES = {'cg', 'en', 'accent', 'kicker', 'then', 'now'}
 VIDEO_LIMIT = 25 * 1024 * 1024
 PREFIXES = {'ID', 'CD', 'RP', 'RG', 'FS', 'NV', 'DR', 'WB'}

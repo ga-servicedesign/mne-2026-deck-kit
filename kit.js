@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 
-const KIT_VERSION = '1.1.1';
+const KIT_VERSION = '1.2.0';
 
 /* Lou Downe's 15 principles: Downe's wording and the class's Crnogorski. */
 const P = {
@@ -28,8 +28,8 @@ const P = {
   14:['A good service clearly explains why a decision has been made','Dobra usluga jasno objašnjava zašto je odluka donesena.'],
   15:['A good service makes it easy to get human assistance','Dobra usluga omogućava da lako dobijete pomoć od stvarne osobe.']
 };
-const TYPES = ['title','walk-in','timeline','divider','question','own-question','persona','video','statement','then-now','points','diagram','all15','end'];
-const LABEL = {question:'', 'own-question':'naše pitanje · our own question', persona:'Persona', video:'', statement:'', 'then-now':'', points:'', diagram:'', all15:'Svih 15 · All 15'};
+const TYPES = ['title','walk-in','timeline','divider','question','own-question','persona','video','statement','then-now','points','diagram','photo','principles','all15','end'];
+const LABEL = {question:'', 'own-question':'naše pitanje · our own question', persona:'Persona', video:'', statement:'', 'then-now':'', points:'', diagram:'', photo:'', principles:'', all15:'Svih 15 · All 15'};
 
 const problems = [];
 const warn = (i, msg) => problems.push((i != null ? 'Slide ' + (i + 1) + ': ' : '') + msg);
@@ -136,8 +136,12 @@ function build(s, i, n){
       if (!cg) warn(i, 'question slide has no question in Crnogorski (<p class="cg">).');
       B.append(pair(cg, en)); box.append(A, B);
       s.innerHTML = ''; s.append(el('div', 'k-pnum', P[num] ? String(num) : '?'), box);
+      s.append(el('div', 'k-book'));
       s.classList.add('two'); addLabel('');
       break; }
+    case 'principles':
+      s.innerHTML = ''; s.append(pair(cg, en), el('div', 'k-book')); addLabel('');
+      break;
     case 'own-question':
       s.innerHTML = ''; s.append(pair(cg, en)); addLabel(LABEL[type]);
       break;
@@ -180,6 +184,14 @@ function build(s, i, n){
       if (img && img.getAttribute('src')) { box.append(img); guardImg(img, box, 'Dijagram · Diagram'); }
       else box.append(ph('Dijagram · Diagram', 'diagrams/[name].svg'));
       s.innerHTML = ''; s.append(top, box); addLabel('');
+      break; }
+    case 'photo': {
+      const img = take(s, 'img'), head = take(s, 'h2');
+      const box = el('div', 'k-photo'), cap = el('div', 'k-pcap');
+      if (img && img.getAttribute('src')) { box.append(img); img.alt = img.alt || ''; guardImg(img, box, 'Fotografija · Photo'); }
+      else box.append(ph('Fotografija · Photo', 'pictures/[name].jpg'));
+      if (head) cap.append(head); if (en) cap.append(en);
+      s.innerHTML = ''; s.append(box, cap); addLabel('');
       break; }
     case 'all15': {
       const asked = (s.dataset.asked || '').split(/[\s,]+/).map(Number);
