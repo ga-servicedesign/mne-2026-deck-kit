@@ -172,7 +172,8 @@ Also in the kit: `title`, `walk-in`, `all15` and `end`. They are for the opening
 
 Every team wrote its part on the Service Story Sheets: one frame per slide, in run-of-show order. Claude builds the slides from those sheets, one page of the sheets at a time. Claude asks which way the team wants to start:
 
-- **Photos (fastest).** The driver photographs each page of the filled-in sheets, flat and in good light, and attaches them. Claude reads every frame.
+- **Photos in `sheets/` (Thursday's way).** Each team rewrites its notes on fresh sheets, one sheet per slide, and uploads a photo of each to `sheets/` in the repo, named by slide number (`01.jpg`, `02.jpg`…). Each sheet has: NA EKRANU (the one sentence for the slide, or the recording's file name), GOVORIM (what the speaker says, word for word) and GOVORI (who speaks). Read them from `sheets/`, in order.
+- **Photos in the chat.** The driver photographs each page of the story sheets and attaches them.
 - **Interview.** Claude asks the questions on the sheet, frame by frame, and the team answers.
 
 ### What Claude takes from each frame
@@ -254,3 +255,4 @@ v1.1 · 5:57 PM CET, Wednesday, December 09, 2026 · Built from the Service Stor
 v1.2 · 6:02 PM CET, Wednesday, December 09, 2026 · Thursday timeline: build 08:00–11:00, first freeze 11:00, final freeze 15:00
 v1.3 · 6:18 PM CET, Wednesday, December 09, 2026 · Diagrams from the data story speakers' sketches ("Draw our diagram")
 v1.4 · 7:09 PM CET, Wednesday, December 09, 2026 · Speakers click their own slides; [klik] marks every move on; timeline slide type (opening)
+v1.5 · 8:42 AM CET, Thursday, December 10, 2026 · Fresh note sheets, one per slide, photographed into sheets/ (NA EKRANU, GOVORIM, GOVORI)
