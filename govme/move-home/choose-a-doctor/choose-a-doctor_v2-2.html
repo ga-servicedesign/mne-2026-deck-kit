@@ -253,12 +253,13 @@ a,summary{color:var(--link)}
   <p class="caption"><span data-l="cg">Izaberite ljekara</span><span data-l="cy">Изаберите љекара</span><span data-l="en">Choose a doctor</span></p>
   <h1><span data-l="cg">Unesite PIN sa obrasca iz MUP-a</span><span data-l="cy">Унесите ПИН са обрасца из МУП-а</span><span data-l="en">Enter the PIN from the MUP form</span></h1>
   <p class="lead"><span data-l="cg">PIN ima 4 cifre. Nalazi se na obrascu koji ste dobili uz novu ličnu kartu.</span><span data-l="cy">ПИН има 4 цифре. Налази се на обрасцу који сте добили уз нову личну карту.</span><span data-l="en">The PIN has 4 digits. It is on the form you got with your new ID card.</span></p>
-  <div class="group" data-required data-check="digits" data-digits="4">
+  <p class="hint"><strong><span data-l="cg">Test PIN je već upisan. Ne unosite pravi PIN.</span><span data-l="cy">Тест ПИН је већ уписан. Не уносите прави ПИН.</span><span data-l="en">A test PIN is already filled in. Don’t enter a real PIN.</span></strong></p>
+<div class="group" data-required data-check="digits" data-digits="4">
     <label class="label" for="pin">PIN</label>
     <p class="hint"><span data-l="cg">4 cifre</span><span data-l="cy">4 цифре</span><span data-l="en">4 digits</span></p>
     <p class="err-msg" data-error="empty"><svg class="icon" width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" fill="#000"/><path d="M8 8L18 18M18 8L8 18" stroke="#FFF" stroke-width="2.6"/></svg><span class="err-text"><span class="vh"><span data-l="cg">Greška:</span><span data-l="cy">Грешка:</span><span data-l="en">Error:</span></span> <span data-l="cg">Unesite PIN</span><span data-l="cy">Унесите ПИН</span><span data-l="en">Enter the PIN</span></span></p>
     <p class="err-msg" data-error="format"><svg class="icon" width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" fill="#000"/><path d="M8 8L18 18M18 8L8 18" stroke="#FFF" stroke-width="2.6"/></svg><span class="err-text"><span class="vh"><span data-l="cg">Greška:</span><span data-l="cy">Грешка:</span><span data-l="en">Error:</span></span> <span data-l="cg">PIN ima 4 cifre</span><span data-l="cy">ПИН има 4 цифре</span><span data-l="en">The PIN has 4 digits</span></span></p>
-    <input class="w4" type="text" inputmode="numeric" name="pin" id="pin" maxlength="4" autocomplete="off" spellcheck="false">
+    <input class="w4" type="text" inputmode="numeric" name="pin" readonly autocomplete="off" value="1234" id="pin" maxlength="4" spellcheck="false">
   </div>
   <button class="btn" type="button" data-next="CD-1.0f"><span data-l="cg">Verifikujte</span><span data-l="cy">Верификујте</span><span data-l="en">Verify</span></button>
 </div></section>

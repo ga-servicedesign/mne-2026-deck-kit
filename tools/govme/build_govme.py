@@ -25,6 +25,43 @@ SWAPS = [  # real contacts out, made-up ones in
     ('href="register-rental-property_v2-1.html', 'href="../register-rental-property/register-rental-property_v2-2.html'),
 ]
 
+TEST_VALUES = {  # public copy: card fields and the ID-card PIN come filled in and locked
+    'card-name': 'ZORAN', 'card': '4242 4242 4242 4242', 'card-exp': '12/30', 'cvv': '123',
+    'rp-cnum': None, 'rp-cexp': None, 'rp-ccvc': None, 'rp-cname': None,
+    'rp-rcnum': None, 'rp-rcexp': None, 'rp-rccvc': None, 'rp-rcname': None,
+    'rg-gcnum': None, 'rg-gcexp': None, 'rg-gccvc': None, 'rg-gcname': None,
+    'pin': '1234',
+}
+TEST_NOTES = {  # a warning above the first locked field of each kind
+    ('card', 'rp-cnum', 'rp-rcnum', 'rg-gcnum'): ('Test kartica je već upisana. Ne unosite pravu karticu.',
+                                                  'Тест картица је већ уписана. Не уносите праву картицу.',
+                                                  'A test card is already filled in. Don’t enter a real card.'),
+    ('pin',): ('Test PIN je već upisan. Ne unosite pravi PIN.',
+               'Тест ПИН је већ уписан. Не уносите прави ПИН.',
+               'A test PIN is already filled in. Don’t enter a real PIN.'),
+}
+
+def lock_test_values(t):
+    def fix(m):
+        tag, name = m.group(0), m.group(1)
+        value = TEST_VALUES[name]
+        tag = re.sub(r'\sautocomplete="[^"]*"', '', tag)
+        if value is not None:
+            tag = re.sub(r'\svalue="[^"]*"', '', tag)
+            tag = tag.replace(f'name="{name}"', f'name="{name}" value="{value}"', 1)
+        return tag.replace(f'name="{name}"', f'name="{name}" readonly autocomplete="off"', 1)
+    names = '|'.join(re.escape(n) for n in TEST_VALUES)
+    t = re.sub(r'<input\b[^>]*\bname="(' + names + r')"[^>]*>', fix, t)
+    for fields, (cg, cy, en) in TEST_NOTES.items():
+        for f in fields:
+            i = t.find(f'name="{f}"')
+            if i < 0:
+                continue
+            g = t.rfind('<div class="group', 0, i)
+            note = '<p class="hint"><strong>' + L(cg, cy, en) + '</strong></p>\n'
+            t = t[:g] + note + t[g:]
+    return t
+
 def noindex(t):
     if 'name="robots"' in t:
         return t
@@ -37,6 +74,7 @@ def services():
             t = src.read_text()
             for a, b in SWAPS:
                 t = t.replace(a, b)
+            t = lock_test_values(t)
             t = noindex(t)
             dst = OUT / team / s / src.name
             dst.parent.mkdir(parents=True, exist_ok=True)
